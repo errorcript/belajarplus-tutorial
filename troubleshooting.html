@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pusat Bantuan &amp; Troubleshooting ASAS BelajarPlus</title>
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --primary: #1e3a8a; --accent: #2563eb; --text: #0f172a; --muted: #475569; --border: #cbd5e1; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    header { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; padding: 24px 16px; text-align: center; }
+    header h1 { margin: 0 0 6px 0; font-size: 1.45rem; }
+    header p { margin: 0; font-size: 0.9rem; color: #cbd5e1; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 16px; }
+    .search-box { position: sticky; top: 10px; z-index: 10; background: #fff; padding: 12px; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08); margin-bottom: 16px; }
+    .search-box input { width: 100%; padding: 11px 14px; font-size: 1rem; border: 1.5px solid var(--border); border-radius: 8px; outline: none; }
+    .search-box input:focus { border-color: var(--accent); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .chip { border: 1px solid var(--border); background: #f1f5f9; color: var(--text); padding: 5px 11px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .card h3 { margin: 0; font-size: 1.02rem; color: var(--primary); }
+    .tag { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; white-space: nowrap; }
+    .t-standar { background: #dbeafe; color: #1e40af; }
+    .t-terkunci { background: #fee2e2; color: #991b1b; }
+    .t-nilai { background: #dcfce7; color: #166534; }
+    .t-siswa { background: #fef3c7; color: #92400e; }
+    .card p { margin: 4px 0; font-size: 0.9rem; color: var(--muted); }
+    .card ul { margin: 6px 0 0 0; padding-left: 18px; font-size: 0.9rem; }
+    .card li { margin-bottom: 4px; }
+    .empty { text-align: center; padding: 32px; color: var(--muted); display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Pusat Troubleshooting Cepat ASAS BelajarPlus</h1>
+    <p>Panduan Instan Pengawas, Guru, Proktor &amp; Siswa (Update 27 Nov 2026)</p>
+  </header>
+
+  <div class="wrap">
+    <div class="search-box">
+      <input id="q" type="search" placeholder="Ketik kendala... (contoh: blank putih, bobot 0-1, simpan sementara, ios seb, skor 75, ghost click)" />
+      <div class="chips">
+        <button class="chip active" data-cat="all">Semua</button>
+        <button class="chip" data-cat="siswa">Siswa &amp; Ganti HP</button>
+        <button class="chip" data-cat="standar">Mode Standar</button>
+        <button class="chip" data-cat="terkunci">Mode Terkunci (BEP/SEB)</button>
+        <button class="chip" data-cat="nilai">Penilaian &amp; Proktor</button>
+      </div>
+    </div>
+
+    <div id="list" class="grid">
+      <article class="card" data-cat="siswa">
+        <div class="card-top"><h3>HP Bermasalah / Mau Ganti Perangkat Saat Ujian</h3><span class="tag t-siswa">Siswa</span></div>
+        <p><strong>Gejala:</strong> Muncul pesan <em>"Ujian ini sedang dikerjakan di perangkat lain"</em> atau takut jawaban hilang saat pindah HP.</p>
+        <ul>
+          <li>Jika HP lama masih hidup: siswa <strong>wajib klik "Simpan Jawaban Sementara"</strong> di halaman tinjau sebelum pindah HP.</li>
+          <li>Proktor/Guru klik <strong>Reset Perangkat</strong> di menu Analitik Pembelajaran / Kelas agar HP baru diizinkan login.</li>
+          <li><strong>Penting:</strong> Reset Perangkat tanpa klik Simpan Sementara tidak memindah draf lokal HP lama (bila terlanjur submit kosong, gunakan <strong>Buka Ulang</strong>).</li>
+        </ul>
+      </article>
+
+      <article class="card" data-cat="siswa">
+        <div class="card-top"><h3>Gagal Kirim Jawaban ke Server (Tombol Kirim Error)</h3><span class="tag t-siswa">Siswa</span></div>
+        <ul>
+          <li>Jangan tutup aplikasi, jangan logout, dan <strong>jangan clear cache</strong>.</li>
+          <li>Klik tombol <strong>"Unduh Lembar Jawab"</strong> di halaman tinjau (file terenkripsi, jangan diubah nama/isinya).</li>
+          <li>Serahkan file ke Pengawas/Guru untuk di-upload lewat menu <strong>Hasil Siswa &rarr; Impor Lembar Jawab</strong>.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-cat="terkunci">
+        <div class="card-top"><h3>iOS SEB Muncul "Konfigurasi Ujian Belum Dapat Digunakan"</h3><span class="tag t-terkunci">Mode Terkunci</span></div>
+        <ul>
+          <li>Penyebab: Siswa membuka link ujian langsung dari dalam chat WhatsApp (<em>In-App Browser WA</em>).</li>
+          <li>Solusi: Tutup WA, buka aplikasi <strong>Safari utama</strong>, login ke subdomain sekolah, masuk menu <strong>Kelas</strong>, lalu klik aktivitas ujian dari sana.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-cat="terkunci">
+        <div class="card-top"><h3>Layar Merah BEP / Alarm Bunyi Saat Mengetik Soal Esai</h3><span class="tag t-terkunci">Mode Terkunci</span></div>
+        <ul>
+          <li>Penyebab: Pop-up <em>Google Autofill / Kelola Sandi</em> atau keyboard mengambang memicu deteksi keluar fokus.</li>
+          <li>Solusi: Matikan <strong>Isi Otomatis Google (Autofill)</strong> di setelan HP, pakai keyboard normal, update aplikasi BEP di Play Store, atau alihkan perangkat ke <strong>Mode Standar</strong>.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-cat="terkunci">
+        <div class="card-top"><h3>Aplikasi BEP Blank Putih atau Stuck "Memuat..."</h3><span class="tag t-terkunci">Mode Terkunci</span></div>
+        <ul>
+          <li>Jika stuck <em>"Memuat..."</em> pagi hari: tunggu antrian login tanpa refresh massal.</li>
+          <li>Jika blank putih total: keluar lewat tombol <em>KELUAR (PENGAWAS)</em>, pastikan <strong>Tanggal &amp; Waktu HP diset Otomatis</strong>, dan update <em>Android System WebView</em> di Play Store.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-cat="standar">
+        <div class="card-top"><h3>Jawaban Terganti ke Opsi E / Macet Kirim Saat Pindah Soal Cepat</h3><span class="tag t-standar">Mode Standar</span></div>
+        <ul>
+          <li>Penyebab: <em>Ghost click</em> saat tap terlalu cepat dari soal pendek ke soal panjang.</li>
+          <li>Solusi: Beri jeda 1 detik setiap pindah nomor/ke halaman tinjau. Jika tombol kirim macet, biarkan layar terbuka sampai waktu habis agar sistem melakukan <strong>auto-submit</strong>.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-cat="standar">
+        <div class="card-top"><h3>Pop-up Operator / Kepencet Tombol Power Memicu Pelanggaran</h3><span class="tag t-standar">Mode Standar</span></div>
+        <ul>
+          <li>Kepencet tombol power 1x (layar mati lalu nyala lagi) tercatat 2x event pindah layar.</li>
+          <li>Setel <strong>Screen Timeout</strong> 10–30 menit, aktifkan <strong>Do Not Disturb (DND)</strong>, dan di pengaturan ujian Mode Standar disarankan matikan auto-submit batas pelanggaran (cukup catat log).</li>
+        </ul>
+      </article>
+
+      <article class="card" data-cat="nilai">
+        <div class="card-top"><h3>Nilai Siswa Mentok 75% atau Tampil "—" di Detail Hasil</h3><span class="tag t-nilai">Penilaian</span></div>
+        <ul>
+          <li>Cek status di menu <strong>Hasil Siswa</strong>: jika <em>"Menunggu Koreksi Isian"</em>, guru belum memberi nilai pada soal uraian/isian.</li>
+          <li>Selama belum dinilai, soal isian belum menambah skor dan sementara masuk hitungan belum benar.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-cat="nilai">
+        <div class="card-top"><h3>Form Koreksi Nilai Isian Rentangnya 0–1 (Padahal Bobot Soal 4)</h3><span class="tag t-nilai">Penilaian</span></div>
+        <ul>
+          <li>Input <code>0–1</code> adalah <strong>rasio kebenaran (0%–100%)</strong>, bukan poin mentah.</li>
+          <li>Isi <code>1</code> untuk benar penuh (<code>1 &times; bobot 4 = 4 poin</code>), <code>0.5</code> untuk setengah benar (<code>2 poin</code>).</li>
+        </ul>
+      </article>
+
+      <article class="card" data-cat="nilai">
+        <div class="card-top"><h3>"Latihan Belum Bisa Dibuka" Padahal Aktivitas Sudah Dibuat</h3><span class="tag t-nilai">Proktor</span></div>
+        <ul>
+          <li>Di tab Aktivitas Kelas, setelah memilih radio <strong>Terbit</strong>, guru <strong>wajib klik tombol "Simpan status"</strong> di bawahnya agar tidak tertinggal di status <em>Draf</em>.</li>
+        </ul>
+      </article>
+    </div>
+
+    <div id="empty" class="empty">Tidak ada topik yang cocok. Coba kata kunci lain (misal: <em>bobot</em>, <em>power</em>, <em>safari</em>, <em>reset</em>).</div>
+  </div>
+
+  <script>
+    const q = document.getElementById('q');
+    const cards = Array.from(document.querySelectorAll('.card'));
+    const chips = Array.from(document.querySelectorAll('.chip'));
+    const empty = document.getElementById('empty');
+    let activeCat = 'all';
+
+    function filter() {
+      const term = q.value.trim().toLowerCase();
+      let shown = 0;
+      for (const c of cards) {
+        const catOk = activeCat === 'all' || c.dataset.cat === activeCat;
+        const textOk = !term || c.innerText.toLowerCase().includes(term);
+        const show = catOk && textOk;
+        c.style.display = show ? 'block' : 'none';
+        if (show) shown++;
+      }
+      empty.style.display = shown === 0 ? 'block' : 'none';
+    }
+
+    q.addEventListener('input', filter);
+    chips.forEach(ch => ch.addEventListener('click', () => {
+      chips.forEach(x => x.classList.remove('active'));
+      ch.classList.add('active');
+      activeCat = ch.dataset.cat;
+      filter();
+    }));
+  </script>
+</body>
+</html>
