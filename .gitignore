@@ -54,3 +54,15 @@ students_raw.txt
 all_prembun_members*
 roster_*
 test_r_res.txt
+
+# Local QA dumps, extracted archives, and generated media/PDFs
+bop_extracted/
+chat_hrd_extracted/
+extracted_assets/
+scratch_wa_media/
+output_pdf/
+simulasi_screenshots/
+*.webm
+*.mp4
+*.jpg
+*.jpeg
